@@ -1,0 +1,16 @@
+name: Propuesta de mejora
+description: Sugerir una nueva función o mejora de arquitectura.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema o necesidad
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+    validations:
+      required: true

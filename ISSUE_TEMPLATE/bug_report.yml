@@ -1,0 +1,29 @@
+name: Reporte de error
+description: Reportar un fallo en una app, la Shell, el compositor o la construcción de imágenes.
+labels: ["bug"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Dispositivo o entorno
+      placeholder: "Ej. Xiaomi Redmi Note 9 Pro (joyeuse) / QEMU / Debian Trixie x86_64"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del error
+      description: Qué ocurrió y qué esperabas que pasara.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Registros (logs)
+      render: shell

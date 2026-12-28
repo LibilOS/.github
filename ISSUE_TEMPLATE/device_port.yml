@@ -1,0 +1,37 @@
+name: Soporte para nuevo dispositivo
+description: Proponer o coordinar el port de LibilOS a un nuevo teléfono, tablet o placa.
+labels: ["device-port"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Fabricante, modelo y nombre clave
+      placeholder: "Ej. Pine64 PinePhone Pro (pinephone-pro) / OnePlus 6 (enchilada)"
+    validations:
+      required: true
+  - type: input
+    id: soc
+    attributes:
+      label: SoC y arquitectura
+      placeholder: "Ej. Qualcomm SDM845 (arm64) / Rockchip RK3399 (arm64)"
+    validations:
+      required: true
+  - type: input
+    id: kernel
+    attributes:
+      label: Estado en Linux mainline
+      placeholder: "Enlace al DTS o árbol del kernel mainline (ej. postmarketOS / kernel.org)"
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Estado inicial del hardware
+      value: |
+        - [ ] Arranque / bootloader
+        - [ ] Pantalla y táctil
+        - [ ] Wi-Fi / Bluetooth
+        - [ ] Audio (UCM)
+        - [ ] Batería y carga
+        - [ ] Módem / llamadas / datos
+        - [ ] Sensores / cámara

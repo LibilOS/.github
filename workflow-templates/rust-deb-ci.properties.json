@@ -1,0 +1,6 @@
+{
+  "name": "LibilOS Rust + Debian CI",
+  "description": "Ejecuta pruebas de Rust con lib-ui-kit disponible en Debian Trixie.",
+  "iconName": "rust",
+  "categories": ["Rust", "Debian"]
+}

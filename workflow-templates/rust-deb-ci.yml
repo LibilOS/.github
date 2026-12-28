@@ -1,0 +1,36 @@
+name: CI Rust + Debian
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-and-test:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    steps:
+      - name: Instalar dependencias base
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git cargo rustc cmake ninja-build g++ pkg-config build-essential dpkg-dev debhelper libasound2-dev libsqlite3-dev libpam0g-dev qt6-base-dev qt6-declarative-dev qt6-svg-dev qt6-wayland-dev qt6-multimedia-dev qt6-positioning-dev
+
+      - name: Descargar repositorio actual
+        uses: actions/checkout@v4
+        with:
+          path: apps/repo
+
+      - name: Descargar lib-ui-kit (requerido por ruta relativa)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/lib-ui-kit
+          path: libs/ui-kit
+
+      - name: Ejecutar pruebas de Rust
+        working-directory: apps/repo
+        run: |
+          if [ -f Cargo.toml ]; then
+            cargo test --locked
+          fi
